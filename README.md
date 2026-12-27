@@ -3,7 +3,9 @@
 ## Hakkında
 
 **Çoklu Amaçlı Uygulama**, 35 farklı aracı ve oyunu tek bir platformda sunan çok işlevli bir web uygulamasıdır. Bu uygulama oyunlar, hesaplamalar, araçlar ve üretkenlik çözümleri sağlar.
-
+### Diller
+- Türkçe
+- English
 ### Özellikler
 
 - 🎮 **35+ Araç ve Oyun** - Hesap makinesi, tarot kartları, stopwatch, QR kod üreteci ve daha fazlası
