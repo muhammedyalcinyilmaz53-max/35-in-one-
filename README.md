@@ -62,7 +62,7 @@ cd 35-in-one-
 
 ## Fiyat
 
-💰 **$2500** (Fiyat müzakere edilebilir)
+💰 **$1500** (Fiyat müzakere edilebilir)
 
 ## Lisans
 
