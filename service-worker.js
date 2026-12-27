@@ -1,17 +1,22 @@
-const CACHE_NAME = 'coklu-uygulama-v2';
+const CACHE_NAME = '35-in-1-v15';
+const APP_URL = './35%20in%201.html';
 const ASSETS_TO_CACHE = [
-    './',
-    './index.html',
-    './uygulama.html',
+    APP_URL,
+    './yapyzeka.html',
+    './uyg%20a%20etiketi.html',
+    './tanitm.html',
     './manifest.webmanifest',
-    './icon.svg'
+    './icon.svg',
+    './icon-192.png',
+    './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+        caches.open(CACHE_NAME)
+            .then((cache) => cache.addAll(ASSETS_TO_CACHE))
+            .then(() => self.skipWaiting())
     );
-    self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -19,52 +24,50 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((keys) =>
             Promise.all(
                 keys
+                    .filter((key) => key.startsWith('coklu-uygulama-') || key.startsWith('35-in-1-'))
                     .filter((key) => key !== CACHE_NAME)
                     .map((key) => caches.delete(key))
             )
-        )
+        ).then(() => self.clients.claim())
     );
-    self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-    if (event.request.method !== 'GET') {
+    const request = event.request;
+    if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) {
         return;
     }
 
-    if (event.request.mode === 'navigate') {
+    if (request.mode === 'navigate') {
         event.respondWith(
-            fetch(event.request)
+            fetch(request)
                 .then((response) => {
-                    const responseToCache = response.clone();
-                    caches.open(CACHE_NAME).then((cache) => cache.put('./uygulama.html', responseToCache));
+                    if (response.ok) {
+                        return caches.open(CACHE_NAME).then((cache) => {
+                            return cache.put(request, response.clone()).then(() => response);
+                        });
+                    }
                     return response;
                 })
                 .catch(async () => {
-                    const cachedApp = await caches.match('./uygulama.html');
-                    return cachedApp || caches.match('./index.html');
+                    const appUrl = new URL(APP_URL, self.registration.scope).href;
+                    return (await caches.match(request)) || (await caches.match(appUrl));
                 })
         );
         return;
     }
 
     event.respondWith(
-        caches.match(event.request).then((cachedResponse) => {
-            if (cachedResponse) {
-                return cachedResponse;
-            }
-
-            return fetch(event.request)
-                .then((networkResponse) => {
-                    if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
-                        return networkResponse;
-                    }
-
-                    const responseToCache = networkResponse.clone();
-                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache));
-                    return networkResponse;
-                })
-                .catch(() => caches.match('./uygulama.html'));
+        caches.match(request).then((cachedResponse) => {
+            if (cachedResponse) return cachedResponse;
+            return fetch(request).then((response) => {
+                if (response.ok && response.type === 'basic') {
+                    return caches.open(CACHE_NAME).then((cache) => {
+                        return cache.put(request, response.clone()).then(() => response);
+                    });
+                }
+                return response;
+            });
         })
     );
 });

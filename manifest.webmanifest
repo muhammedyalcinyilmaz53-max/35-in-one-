@@ -1,15 +1,35 @@
 {
-  "name": "Coklu Amacli Uygulama",
-  "short_name": "CokluApp",
-  "description": "Oyunlar, hesaplamalar ve araclar tek uygulamada.",
+  "name": "35 in 1",
+  "short_name": "35 in 1",
+  "description": "Oyunlar, hesaplamalar ve araçlar tek uygulamada.",
   "lang": "tr",
-  "start_url": "./uygulama.html",
+  "start_url": "./35%20in%201.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#f4efe7",
   "theme_color": "#0f766e",
+  "categories": ["productivity", "education", "utilities"],
   "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "icon.svg",
       "sizes": "any",

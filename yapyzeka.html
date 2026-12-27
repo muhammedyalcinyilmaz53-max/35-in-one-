@@ -7,9 +7,12 @@ ws<!DOCTYPE html>
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="SmartAI Pro">
+    <meta name="apple-mobile-web-app-title" content="35 in 1 Yapay Zeka">
     <link rel="manifest" href="manifest.webmanifest">
-    <title>SmartAI Pro - 1000+ Q&A Multilingual Assistant</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>35 in 1 - Yapay Zeka</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -396,6 +399,78 @@ ws<!DOCTYPE html>
             transform: translateY(-1px);
         }
 
+        .cross-app-btn {
+            border: 1px solid #ffd8b5;
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            color: #9a3412;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s;
+        }
+
+        .cross-app-btn:hover {
+            background: #fed7aa;
+            transform: translateY(-1px);
+        }
+
+        .cross-app-prompt {
+            display: none;
+            width: min(520px, calc(100% - 28px));
+            margin: 18px auto 0;
+            padding: 14px 16px;
+            border: 1px solid #e5ded4;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 10px 30px rgba(31, 41, 51, 0.09);
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .cross-app-prompt.show {
+            display: flex;
+        }
+
+        .cross-app-prompt p {
+            margin: 0;
+            color: #52606d;
+            font-size: 14px;
+        }
+
+        .cross-app-actions {
+            display: flex;
+            gap: 8px;
+            flex: 0 0 auto;
+        }
+
+        .cross-app-open,
+        .cross-app-close {
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .cross-app-open {
+            background: #c2410c;
+            color: white;
+            padding: 9px 12px;
+        }
+
+        .cross-app-close {
+            background: #f1f5f9;
+            color: #475569;
+            width: 36px;
+            height: 36px;
+        }
+
         .settings-btn {
             width: 40px;
             height: 40px;
@@ -769,6 +844,17 @@ ws<!DOCTYPE html>
                 display: none;
             }
 
+            .cross-app-btn {
+                width: 40px;
+                height: 40px;
+                justify-content: center;
+                padding: 0;
+            }
+
+            .cross-app-btn span {
+                display: none;
+            }
+
             .settings-btn {
                 width: 36px;
                 height: 36px;
@@ -1067,6 +1153,205 @@ ws<!DOCTYPE html>
             display: block;
         }
 
+        .community-btn {
+            border: 1px solid #c7d2fe;
+            background: #eef2ff;
+            color: #3730a3;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .community-panel {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            background: rgba(15, 23, 42, 0.42);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .community-panel.open {
+            display: flex;
+        }
+
+        .community-card {
+            width: min(720px, 100%);
+            max-height: min(760px, calc(100vh - 32px));
+            overflow: hidden;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28);
+        }
+
+        .community-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 18px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .community-head h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #202123;
+        }
+
+        .community-close {
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            background: #f3f4f6;
+            color: #374151;
+            font-size: 18px;
+        }
+
+        .community-body {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            min-height: 470px;
+        }
+
+        .community-auth,
+        .community-chat {
+            padding: 16px;
+        }
+
+        .community-auth {
+            border-right: 1px solid #e5e7eb;
+            background: #fafafa;
+        }
+
+        .community-chat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .community-auth input,
+        .community-message-input {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            padding: 10px 11px;
+            margin-bottom: 8px;
+            font: inherit;
+        }
+
+        .community-auth button,
+        .community-send {
+            width: 100%;
+            border: none;
+            border-radius: 9px;
+            padding: 10px 12px;
+            margin-top: 4px;
+            background: #3730a3;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .community-switch,
+        .community-register {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        .community-switch button {
+            border: none;
+            background: transparent;
+            color: #3730a3;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .community-messages {
+            flex: 1;
+            min-height: 330px;
+            max-height: 430px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .community-message {
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #f3f4f6;
+        }
+
+        .community-message strong {
+            display: block;
+            margin-bottom: 3px;
+            color: #3730a3;
+            font-size: 13px;
+        }
+
+        .community-compose {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .community-compose input {
+            flex: 1;
+            margin: 0;
+        }
+
+        .community-send {
+            width: auto;
+            margin: 0;
+        }
+
+        .community-admin {
+            max-height: 330px;
+            overflow-y: auto;
+        }
+
+        .community-user {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+        }
+
+        .community-user button {
+            border: none;
+            border-radius: 7px;
+            padding: 7px 8px;
+            cursor: pointer;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: 800;
+        }
+
+        @media (max-width: 700px) {
+            .community-body {
+                grid-template-columns: 1fr;
+                max-height: calc(100vh - 100px);
+                overflow-y: auto;
+            }
+            .community-auth {
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -1078,13 +1363,51 @@ ws<!DOCTYPE html>
     </style>
 </head>
 <body>
+    <div class="community-panel" id="communityPanel" role="dialog" aria-modal="true" aria-labelledby="communityTitle">
+        <div class="community-card">
+            <div class="community-head">
+                <h2 id="communityTitle">Topluluk Sohbeti</h2>
+                <button class="community-close" id="communityClose" type="button" aria-label="Kapat">×</button>
+            </div>
+            <div class="community-body">
+                <aside class="community-auth">
+                    <div id="communityLoginForm">
+                        <input id="communityUsername" autocomplete="username" placeholder="Kullanici adi">
+                        <input id="communityPassword" type="password" autocomplete="current-password" placeholder="Sifre">
+                        <button id="communityLogin" type="button">Giris Yap</button>
+                        <div class="community-switch">Hesabin yok mu? <button id="communityShowRegister" type="button">Kayit Ol</button></div>
+                    </div>
+                    <div id="communityRegisterForm" style="display:none">
+                        <input id="communityRegisterName" placeholder="Gorunen ad">
+                        <input id="communityRegisterUsername" autocomplete="username" placeholder="Kullanici adi">
+                        <input id="communityRegisterPassword" type="password" autocomplete="new-password" placeholder="Sifre (en az 8 karakter)">
+                        <button id="communityRegister" type="button">Kayit Istegi Gonder</button>
+                        <div class="community-switch">Zaten hesabın var mi? <button id="communityShowLogin" type="button">Giris Yap</button></div>
+                    </div>
+                    <div id="communityAccount" style="display:none">
+                        <strong id="communityAccountName"></strong>
+                        <p id="communityAccountRole"></p>
+                        <button id="communityLogout" type="button">Cikis Yap</button>
+                    </div>
+                </aside>
+                <main class="community-chat">
+                    <div class="community-messages" id="communityMessages"></div>
+                    <div class="community-compose" id="communityCompose" style="display:none">
+                        <input class="community-message-input" id="communityMessageInput" maxlength="2000" placeholder="Mesaj yaz...">
+                        <button class="community-send" id="communitySend" type="button">Gonder</button>
+                    </div>
+                    <div class="community-admin" id="communityAdmin" style="display:none"></div>
+                </main>
+            </div>
+        </div>
+    </div>
     <div class="container">
         <!-- Sol Sidebar -->
         <div class="sidebar">
             <div class="sidebar-header">
                 <div class="logo">
                     <i class="fas fa-robot"></i>
-                    <span>SmartAI Pro</span>
+                    <span>35 in 1 - Yapay Zeka</span>
                 </div>
             </div>
             
@@ -1158,10 +1481,18 @@ ws<!DOCTYPE html>
                     <button class="menu-btn" id="mobileMenuBtn" type="button" aria-label="Menüyü Aç/Kapat">
                         <i class="fas fa-bars"></i>
                     </button>
-                    <h1 id="aiTitle">SmartAI Pro</h1>
+                    <h1 id="aiTitle">35 in 1 - Yapay Zeka</h1>
                     <i class="fas fa-chevron-down" id="modelSelect"></i>
                 </div>
                 <div class="header-right">
+                    <button class="community-btn" id="communityOpen" type="button" aria-label="Topluluk sohbetini ac">
+                        <i class="fas fa-comments"></i>
+                        Topluluk
+                    </button>
+                    <button class="cross-app-btn" id="crossAppBtn" type="button" aria-label="35 in 1 uygulamasini ac">
+                        <i class="fas fa-th"></i>
+                        <span id="crossAppBtnText">35 in 1</span>
+                    </button>
                     <button class="install-app-btn" id="installAppBtn" type="button" aria-label="Uygulamayi yukle">
                         <i class="fas fa-download"></i>
                         Uygulamayi Yukle
@@ -1184,6 +1515,13 @@ ws<!DOCTYPE html>
                 <div class="welcome-message" id="welcomeMessage">
                     <h2 id="welcomeTitle">Akıllı Asistanınıza Hoş Geldiniz!</h2>
                     <p id="welcomeSubtitle">1000+ konuda detaylı bilgi ve 10 dilde destek</p>
+                    <div class="cross-app-prompt" id="crossAppPrompt" role="region" aria-label="Diğer uygulama önerisi">
+                        <p id="crossAppPromptText">Diğer uygulamamızı görmek ister misiniz?</p>
+                        <div class="cross-app-actions">
+                            <button class="cross-app-open" id="crossAppOpen" type="button">35 in 1'i Aç</button>
+                            <button class="cross-app-close" id="crossAppClose" type="button" aria-label="Kapat">×</button>
+                        </div>
+                    </div>
                     
                     <div class="suggested-questions" id="suggestedQuestions">
                         <!-- Dinamik olarak eklenecek -->
@@ -1579,10 +1917,19 @@ ws<!DOCTYPE html>
         const shortcutCount = document.getElementById('shortcutCount');
         const installAppBtn = document.getElementById('installAppBtn');
         const desktopShortcutBtn = document.getElementById('desktopShortcutBtn');
+        const crossAppBtn = document.getElementById('crossAppBtn');
+        const crossAppPrompt = document.getElementById('crossAppPrompt');
+        const crossAppOpen = document.getElementById('crossAppOpen');
+        const crossAppClose = document.getElementById('crossAppClose');
+        const crossAppPromptText = document.getElementById('crossAppPromptText');
+        const crossAppBtnText = document.getElementById('crossAppBtnText');
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mobileOverlay = document.getElementById('mobileOverlay');
         const rootContainer = document.querySelector('.container');
         const STORAGE_KEY = 'smartai_state_v1';
+        const STATE_DB_NAME = '35-in-1-persistent-state';
+        const STATE_STORE_NAME = 'app-state';
+        const STATE_RECORD_KEY = 'main';
 
         // Sohbet geçmişi
         let chatHistory = [];
@@ -1612,13 +1959,20 @@ ws<!DOCTYPE html>
         };
 
         // Sayfa yüklendiğinde
-        document.addEventListener('DOMContentLoaded', function() {
-            loadState();
+        document.addEventListener('DOMContentLoaded', async function() {
+            await loadState();
             initializeChat();
             createSuggestedQuestions();
             updateUILanguage();
             renderChatList();
             renderShortcuts();
+
+            if (!sessionStorage.getItem('crossAppPromptSeen')) {
+                window.setTimeout(function() {
+                    crossAppPrompt.classList.add('show');
+                    sessionStorage.setItem('crossAppPromptSeen', '1');
+                }, 1800);
+            }
             
             // Mesaj giriş alanı otomatik yüksekliği
             messageInput.addEventListener('input', function() {
@@ -1638,6 +1992,56 @@ ws<!DOCTYPE html>
             document.addEventListener('touchend', onTouchEnd, { passive: true });
         });
 
+        function openPersistentStateDb() {
+            return new Promise(function(resolve, reject) {
+                if (!('indexedDB' in window)) {
+                    resolve(null);
+                    return;
+                }
+
+                const request = indexedDB.open(STATE_DB_NAME, 1);
+                request.onupgradeneeded = function() {
+                    const db = request.result;
+                    if (!db.objectStoreNames.contains(STATE_STORE_NAME)) {
+                        db.createObjectStore(STATE_STORE_NAME);
+                    }
+                };
+                request.onsuccess = function() { resolve(request.result); };
+                request.onerror = function() { reject(request.error); };
+            });
+        }
+
+        async function readPersistentState() {
+            try {
+                const db = await openPersistentStateDb();
+                if (!db) return null;
+                return await new Promise(function(resolve, reject) {
+                    const transaction = db.transaction(STATE_STORE_NAME, 'readonly');
+                    const request = transaction.objectStore(STATE_STORE_NAME).get(STATE_RECORD_KEY);
+                    request.onsuccess = function() { resolve(request.result || null); };
+                    request.onerror = function() { reject(request.error); };
+                });
+            } catch (error) {
+                console.warn('Kalici durum okunamadi:', error);
+                return null;
+            }
+        }
+
+        async function writePersistentState(state) {
+            try {
+                const db = await openPersistentStateDb();
+                if (!db) return;
+                await new Promise(function(resolve, reject) {
+                    const transaction = db.transaction(STATE_STORE_NAME, 'readwrite');
+                    transaction.objectStore(STATE_STORE_NAME).put(state, STATE_RECORD_KEY);
+                    transaction.oncomplete = function() { resolve(); };
+                    transaction.onerror = function() { reject(transaction.error); };
+                });
+            } catch (error) {
+                console.warn('Kalici durum yazilamadi:', error);
+            }
+        }
+
         function saveState() {
             const state = {
                 chatHistory,
@@ -1645,17 +2049,33 @@ ws<!DOCTYPE html>
                 currentLanguage,
                 modelName: aiTitle.textContent,
                 compactMode: document.body.classList.contains('compact'),
-                isProMode
+                isProMode,
+                updatedAt: Date.now()
             };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            writePersistentState(state);
         }
 
-        function loadState() {
+        async function loadState() {
             const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return;
+            let state = null;
 
             try {
-                const state = JSON.parse(raw);
+                if (raw) state = JSON.parse(raw);
+            } catch (error) {
+                console.warn('Yerel uygulama durumu okunamadi:', error);
+            }
+
+            const persistentState = await readPersistentState();
+            if (persistentState) {
+                if (!state || Number(persistentState.updatedAt || 0) >= Number(state.updatedAt || 0)) {
+                    state = persistentState;
+                }
+            }
+
+            if (!state) return;
+
+            try {
                 if (Array.isArray(state.chatHistory)) chatHistory = state.chatHistory;
                 if (Array.isArray(state.quickShortcuts)) {
                     quickShortcuts = state.quickShortcuts
@@ -1836,14 +2256,15 @@ ws<!DOCTYPE html>
 
         function getBackupPayload() {
             return {
-                version: 1,
+                version: 2,
                 exportedAt: new Date().toISOString(),
                 chatHistory,
                 quickShortcuts,
                 currentLanguage,
                 modelName: aiTitle.textContent,
                 compactMode: document.body.classList.contains('compact'),
-                isProMode
+                isProMode,
+                updatedAt: Date.now()
             };
         }
 
@@ -1933,7 +2354,7 @@ ws<!DOCTYPE html>
         async function createDesktopShortcut() {
             const pageUrl = window.location.href;
             const shortcutContent = `[InternetShortcut]\nURL=${pageUrl}\n`;
-            const fileName = 'SmartAI Pro.url';
+            const fileName = '35 in 1 - Yapay Zeka.url';
 
             try {
                 if (window.showSaveFilePicker) {
@@ -2072,6 +2493,13 @@ ws<!DOCTYPE html>
             restoreBtn.innerHTML = `<i class="fas fa-file-import"></i>${currentLanguage === 'en' ? 'Restore' : 'Yedek Yukle'}`;
             addShortcutBtn.innerHTML = `<i class="fas fa-star"></i>${currentLanguage === 'en' ? 'Add Shortcut' : 'Kisa Yol Ekle'}`;
             desktopShortcutBtn.innerHTML = `<i class="fas fa-desktop"></i>${currentLanguage === 'en' ? 'Desktop Shortcut' : 'Masaustu Kisayolu'}`;
+            crossAppBtnText.textContent = '35 in 1';
+            crossAppPromptText.textContent = currentLanguage === 'en'
+                ? 'Would you like to see our other app?'
+                : currentLanguage === 'tr'
+                    ? 'Diğer uygulamamızı görmek ister misiniz?'
+                    : 'Diger uygulamamizi görmek ister misiniz?';
+            crossAppOpen.textContent = currentLanguage === 'en' ? 'Open 35 in 1' : '35 in 1\'i Aç';
             if (uploadBtnText) {
                 uploadBtnText.textContent = currentLanguage === 'en' ? 'Upload' : 'Yukle';
             }
@@ -2619,7 +3047,7 @@ ws<!DOCTYPE html>
         };
         
         document.getElementById('modelSelect').onclick = function() {
-            const models = ['SmartAI Basic', 'SmartAI Pro', 'SmartAI Ultra'];
+            const models = ['35 in 1 Basic', '35 in 1 Pro', '35 in 1 Ultra'];
             const currentModel = aiTitle.textContent;
             const nextModel = models[(models.indexOf(currentModel) + 1) % models.length];
             aiTitle.textContent = nextModel;
@@ -2640,6 +3068,15 @@ ws<!DOCTYPE html>
         });
         installAppBtn.addEventListener('click', installAsApp);
         desktopShortcutBtn.addEventListener('click', createDesktopShortcut);
+        crossAppBtn.addEventListener('click', function() {
+            window.location.assign('/35%20in%201.html');
+        });
+        crossAppOpen.addEventListener('click', function() {
+            window.location.assign('/35%20in%201.html');
+        });
+        crossAppClose.addEventListener('click', function() {
+            crossAppPrompt.classList.remove('show');
+        });
 
         window.addEventListener('beforeinstallprompt', function(event) {
             event.preventDefault();
@@ -2652,6 +3089,226 @@ ws<!DOCTYPE html>
             installAppBtn.style.display = 'none';
             showToast('Uygulama cihaza kuruldu. Ana ekrandan acabilirsin.');
         });
+
+        const communityPanel = document.getElementById('communityPanel');
+        const communityOpen = document.getElementById('communityOpen');
+        const communityClose = document.getElementById('communityClose');
+        const communityLoginForm = document.getElementById('communityLoginForm');
+        const communityRegisterForm = document.getElementById('communityRegisterForm');
+        const communityAccount = document.getElementById('communityAccount');
+        const communityMessages = document.getElementById('communityMessages');
+        const communityCompose = document.getElementById('communityCompose');
+        const communityAdmin = document.getElementById('communityAdmin');
+        let communityToken = localStorage.getItem('35in1_community_token') || '';
+        let communityUser = null;
+        let communityPollTimer = null;
+
+        async function communityRequest(path, options = {}) {
+            const requestOptions = Object.assign({}, options);
+            requestOptions.headers = Object.assign(
+                { 'Content-Type': 'application/json' },
+                requestOptions.headers || {}
+            );
+            if (communityToken) {
+                requestOptions.headers.Authorization = `Bearer ${communityToken}`;
+            }
+            const response = await fetch(path, requestOptions);
+            const payload = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(payload.error || 'Islem basarisiz');
+            }
+            return payload;
+        }
+
+        function renderCommunityUser(user) {
+            communityUser = user;
+            if (!user) {
+                communityLoginForm.style.display = 'block';
+                communityRegisterForm.style.display = 'none';
+                communityAccount.style.display = 'none';
+                communityCompose.style.display = 'none';
+                communityAdmin.style.display = 'none';
+                return;
+            }
+            communityLoginForm.style.display = 'none';
+            communityRegisterForm.style.display = 'none';
+            communityAccount.style.display = 'block';
+            document.getElementById('communityAccountName').textContent = user.display_name;
+            document.getElementById('communityAccountRole').textContent =
+                user.role === 'admin' ? 'Yonetici hesabi' : 'Onayli kullanici';
+            communityCompose.style.display = 'flex';
+            if (user.role === 'admin') {
+                communityAdmin.style.display = 'block';
+                loadCommunityUsers();
+            } else {
+                communityAdmin.style.display = 'none';
+            }
+        }
+
+        async function loadCommunityMessages() {
+            if (!communityToken) return;
+            try {
+                const payload = await communityRequest('/api/messages');
+                communityMessages.innerHTML = '';
+                payload.messages.forEach(function(message) {
+                    const item = document.createElement('div');
+                    item.className = 'community-message';
+                    const name = document.createElement('strong');
+                    name.textContent = `${message.display_name}${message.role === 'admin' ? ' [Yonetici]' : ''}`;
+                    const text = document.createElement('div');
+                    text.textContent = message.content;
+                    item.appendChild(name);
+                    item.appendChild(text);
+                    communityMessages.appendChild(item);
+                });
+                communityMessages.scrollTop = communityMessages.scrollHeight;
+            } catch (error) {
+                console.warn(error.message);
+            }
+        }
+
+        async function loadCommunityUsers() {
+            if (!communityUser || communityUser.role !== 'admin') return;
+            try {
+                const payload = await communityRequest('/api/users');
+                communityAdmin.innerHTML = '<strong>Kullanici Onaylari</strong>';
+                payload.users
+                    .filter(function(user) { return user.role !== 'admin'; })
+                    .forEach(function(user) {
+                        const row = document.createElement('div');
+                        row.className = 'community-user';
+                        const label = document.createElement('span');
+                        label.textContent = `${user.display_name} (@${user.username})`;
+                        const button = document.createElement('button');
+                        button.type = 'button';
+                        button.textContent = user.approved ? 'Yayini Kapat' : 'Onayla';
+                        button.onclick = async function() {
+                            try {
+                                await communityRequest(`/api/users/${user.id}`, {
+                                    method: 'PATCH',
+                                    body: JSON.stringify({ approved: !user.approved })
+                                });
+                                loadCommunityUsers();
+                            } catch (error) {
+                                showToast(error.message);
+                            }
+                        };
+                        row.appendChild(label);
+                        row.appendChild(button);
+                        communityAdmin.appendChild(row);
+                    });
+            } catch (error) {
+                showToast(error.message);
+            }
+        }
+
+        async function refreshCommunitySession() {
+            communityToken = localStorage.getItem('35in1_community_token') || '';
+            if (!communityToken) {
+                renderCommunityUser(null);
+                return;
+            }
+            try {
+                const user = await communityRequest('/api/me');
+                renderCommunityUser(user);
+                loadCommunityMessages();
+            } catch (error) {
+                communityToken = '';
+                localStorage.removeItem('35in1_community_token');
+                renderCommunityUser(null);
+            }
+        }
+
+        communityOpen.addEventListener('click', function() {
+            communityPanel.classList.add('open');
+            refreshCommunitySession();
+        });
+        window.addEventListener('storage', function(event) {
+            if (event.key !== '35in1_community_token') return;
+            communityToken = event.newValue || '';
+            refreshCommunitySession();
+        });
+        communityClose.addEventListener('click', function() {
+            communityPanel.classList.remove('open');
+        });
+        communityPanel.addEventListener('click', function(event) {
+            if (event.target === communityPanel) {
+                communityPanel.classList.remove('open');
+            }
+        });
+        document.getElementById('communityShowRegister').addEventListener('click', function() {
+            communityLoginForm.style.display = 'none';
+            communityRegisterForm.style.display = 'block';
+        });
+        document.getElementById('communityShowLogin').addEventListener('click', function() {
+            communityRegisterForm.style.display = 'none';
+            communityLoginForm.style.display = 'block';
+        });
+        document.getElementById('communityLogin').addEventListener('click', async function() {
+            try {
+                const payload = await communityRequest('/api/login', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        username: document.getElementById('communityUsername').value,
+                        password: document.getElementById('communityPassword').value
+                    })
+                });
+                communityToken = payload.token;
+                localStorage.setItem('35in1_community_token', communityToken);
+                renderCommunityUser(payload.user);
+                loadCommunityMessages();
+            } catch (error) {
+                showToast(error.message);
+            }
+        });
+        document.getElementById('communityRegister').addEventListener('click', async function() {
+            try {
+                const payload = await communityRequest('/api/register', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        display_name: document.getElementById('communityRegisterName').value,
+                        username: document.getElementById('communityRegisterUsername').value,
+                        password: document.getElementById('communityRegisterPassword').value
+                    })
+                });
+                showToast(payload.message);
+                communityRegisterForm.style.display = 'none';
+                communityLoginForm.style.display = 'block';
+            } catch (error) {
+                showToast(error.message);
+            }
+        });
+        document.getElementById('communityLogout').addEventListener('click', function() {
+            communityToken = '';
+            communityUser = null;
+            localStorage.removeItem('35in1_community_token');
+            renderCommunityUser(null);
+        });
+        document.getElementById('communitySend').addEventListener('click', async function() {
+            const input = document.getElementById('communityMessageInput');
+            try {
+                await communityRequest('/api/messages', {
+                    method: 'POST',
+                    body: JSON.stringify({ content: input.value })
+                });
+                input.value = '';
+                loadCommunityMessages();
+            } catch (error) {
+                showToast(error.message);
+            }
+        });
+        document.getElementById('communityMessageInput').addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                document.getElementById('communitySend').click();
+            }
+        });
+
+        communityPollTimer = window.setInterval(function() {
+            if (communityPanel.classList.contains('open') && communityToken) {
+                loadCommunityMessages();
+                if (communityUser && communityUser.role === 'admin') loadCommunityUsers();
+            }
+        }, 5000);
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', function() {
