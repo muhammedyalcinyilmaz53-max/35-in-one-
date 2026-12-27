@@ -74,4 +74,4 @@ Bu proje açık kaynak olup, herkese açıktır.
 
 ⭐ Projeyi beğendiyseniz yıldız vermeyi unutmayın!
 
-📧 İletişim ve işbirliği için bize ulaşın.
+📧 İletişim ve işbirliği için bize ulaşın.(+90 541 126 37 53)
