@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fizik Hareket Grafik Oluşturucu</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background:
+                radial-gradient(circle at top left, rgba(194, 65, 12, 0.16), transparent 30%),
+                linear-gradient(145deg, #f4efe7 0%, #fbf8f2 52%, #d9efe8 100%);
+            color: #1f2933;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fffdf9;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(110deg, #134e4a, #0f766e);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .input-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            border-right: 1px solid #eee;
+        }
+        
+        .graph-section {
+            flex: 2;
+            min-width: 500px;
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #134e4a;
+            font-size: 1.1rem;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #0f766e;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .input-row div {
+            flex: 1;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        #generateBtn {
+            background-color: #0f766e;
+            color: white;
+        }
+        
+        #generateBtn:hover {
+            background-color: #134e4a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(13, 71, 161, 0.4);
+        }
+        
+        #resetBtn {
+            background-color: #f5f5f5;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+        
+        #resetBtn:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-3px);
+        }
+        
+        .graph-container {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            height: 300px;
+        }
+        
+        .graph-title {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #134e4a;
+            font-weight: 600;
+        }
+        
+        .results {
+            background-color: #e1eee8;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .results h3 {
+            color: #134e4a;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #9dc9bb;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #9dc9bb;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: #0f766e;
+        }
+        
+        .result-value {
+            font-weight: 600;
+            color: #333;
+            text-align: right;
+        }
+        
+        @media (max-width: 900px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .input-section {
+                min-width: 0;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .graph-section {
+                min-width: 100%;
+            }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-text {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .error-message {
+            display: none;
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-left: 4px solid #c2410c;
+            background: #fff2e8;
+            color: #7c2d12;
+        }
+
+        .error-message.active { display: block; }
+
+        .graph-container.trajectory { display: none; }
+
+        .graph-container.trajectory.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fizik Hareket Grafik Oluşturucu</h1>
+            <p class="subtitle">İvme, hız, zaman ve yükseklik verilerinizi girin, grafikler otomatik oluşturulsun</p>
+        </header>
+        
+        <div class="content">
+            <div class="input-section">
+                <h2>Hareket Parametreleri</h2>
+                
+                <div class="form-group">
+                    <label for="motionType">Hareket Türü</label>
+                    <select id="motionType">
+                        <option value="constantAcceleration">Sabit İvmeli Hareket</option>
+                        <option value="changingAcceleration">Değişen İvmeli Hareket</option>
+                        <option value="freeFall">Serbest Düşme</option>
+                        <option value="projectile">Eğik Atış Hareketi</option>
+                    </select>
+                </div>
+                
+                <div id="constantAccelerationParams">
+                    <div class="form-group">
+                        <label for="initialPosition">Başlangıç Konumu (x₀, metre)</label>
+                        <input type="number" id="initialPosition" value="0" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="initialVelocity">Başlangıç Hızı (v₀, m/s)</label>
+                        <input type="number" id="initialVelocity" value="0" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="acceleration">İvme (a, m/s²)</label>
+                        <input type="number" id="acceleration" value="2" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timeDuration">Zaman Süresi (t, saniye)</label>
+                        <input type="number" id="timeDuration" value="10" step="0.1" min="0.1">
+                    </div>
+                </div>
+
+                <div id="changingAccelerationParams" style="display: none;">
+                    <div class="form-group">
+                        <label for="changingInitialPosition">Başlangıç Konumu (x₀, metre)</label>
+                        <input type="number" id="changingInitialPosition" value="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="changingInitialVelocity">Başlangıç Hızı (v₀, m/s)</label>
+                        <input type="number" id="changingInitialVelocity" value="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="initialAcceleration">Başlangıç İvmesi (a₀, m/s²)</label>
+                        <input type="number" id="initialAcceleration" value="1" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="jerk">İvme Değişimi (j, m/s³)</label>
+                        <input type="number" id="jerk" value="0.2" step="0.1">
+                        <p class="info-text">İvme, zamana göre doğrusal olarak değişir: a(t) = a₀ + j·t</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="changingTimeDuration">Zaman Süresi (saniye)</label>
+                        <input type="number" id="changingTimeDuration" value="10" step="0.1" min="0.1">
+                    </div>
+                </div>
+                
+                <div id="freeFallParams" style="display: none;">
+                    <div class="form-group">
+                        <label for="initialHeight">Başlangıç Yüksekliği (h₀, metre)</label>
+                        <input type="number" id="initialHeight" value="100" step="1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="initialVelocityFF">Başlangıç Hızı (v₀, m/s)</label>
+                        <input type="number" id="initialVelocityFF" value="0" step="1">
+                        <p class="info-text">Pozitif: Yukarı doğru, Negatif: Aşağı doğru</p>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="gravityEarth" name="gravity" value="9.8" checked>
+                            <label for="gravityEarth">Dünya (g=9.8 m/s²)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="gravityMoon" name="gravity" value="1.62">
+                            <label for="gravityMoon">Ay (g=1.62 m/s²)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="gravityCustom" name="gravity" value="custom">
+                            <label for="gravityCustom">Özel</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="customGravityContainer" style="display: none;">
+                        <label for="customGravity">Özel Yerçekimi İvmesi (m/s²)</label>
+                        <input type="number" id="customGravity" value="9.8" step="0.1">
+                    </div>
+                </div>
+
+                <div id="projectileParams" style="display: none;">
+                    <div class="form-group">
+                        <label for="projectileHeight">Başlangıç Yüksekliği (metre)</label>
+                        <input type="number" id="projectileHeight" value="0" step="0.1" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="launchSpeed">İlk Hız (m/s)</label>
+                        <input type="number" id="launchSpeed" value="20" step="0.1" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="launchAngle">Atış Açısı (derece)</label>
+                        <input type="number" id="launchAngle" value="45" step="1" min="0" max="180">
+                    </div>
+                    <div class="form-group">
+                        <label for="projectileGravity">Yerçekimi (m/s²)</label>
+                        <select id="projectileGravity">
+                            <option value="9.8">Dünya (9,8)</option>
+                            <option value="1.62">Ay (1,62)</option>
+                            <option value="custom">Özel değer</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="projectileCustomGravityContainer" style="display: none;">
+                        <label for="projectileCustomGravity">Özel yerçekimi ivmesi (m/s²)</label>
+                        <input type="number" id="projectileCustomGravity" value="9.8" step="0.1" min="0.1">
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button id="generateBtn">Grafikleri Oluştur</button>
+                    <button id="resetBtn">Sıfırla</button>
+                </div>
+                <p id="errorMessage" class="error-message" role="alert" aria-live="polite"></p>
+            </div>
+            
+            <div class="graph-section">
+                <h2>Hareket Grafikleri</h2>
+                
+                <div class="graph-container">
+                    <h3 class="graph-title">Konum - Zaman Grafiği</h3>
+                    <canvas id="positionChart"></canvas>
+                </div>
+                
+                <div class="graph-container">
+                    <h3 class="graph-title">Hız - Zaman Grafiği</h3>
+                    <canvas id="velocityChart"></canvas>
+                </div>
+                
+                <div class="graph-container">
+                    <h3 class="graph-title">İvme - Zaman Grafiği</h3>
+                    <canvas id="accelerationChart"></canvas>
+                </div>
+
+                <div class="graph-container trajectory" id="trajectoryGraphContainer">
+                    <h3 class="graph-title">Atış Yörüngesi</h3>
+                    <canvas id="trajectoryChart"></canvas>
+                </div>
+                
+                <div class="results">
+                    <h3>Hareket Analizi</h3>
+                    <div class="result-item">
+                        <span class="result-label">Son Konum:</span>
+                        <span class="result-value" id="finalPosition">0 m</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Son Hız:</span>
+                        <span class="result-value" id="finalVelocity">0 m/s</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Maksimum Yükseklik:</span>
+                        <span class="result-value" id="maxHeight">0 m</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Toplam Yer Değiştirme:</span>
+                        <span class="result-value" id="totalDisplacement">0 m</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Yere Çarpma Süresi:</span>
+                        <span class="result-value" id="impactTime">0 s</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Fizik Hareket Grafik Oluşturucu | Dört hareket türü için hesaplama ve grafik</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM Elementleri
+        const motionTypeSelect = document.getElementById('motionType');
+        const constantAccelerationParams = document.getElementById('constantAccelerationParams');
+        const changingAccelerationParams = document.getElementById('changingAccelerationParams');
+        const freeFallParams = document.getElementById('freeFallParams');
+        const projectileParams = document.getElementById('projectileParams');
+        const generateBtn = document.getElementById('generateBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const gravityRadios = document.querySelectorAll('input[name="gravity"]');
+        const customGravityContainer = document.getElementById('customGravityContainer');
+        const projectileGravity = document.getElementById('projectileGravity');
+        const projectileCustomGravityContainer = document.getElementById('projectileCustomGravityContainer');
+        const trajectoryGraphContainer = document.getElementById('trajectoryGraphContainer');
+        const errorMessage = document.getElementById('errorMessage');
+        
+        // Grafikler
+        let positionChart, velocityChart, accelerationChart, trajectoryChart;
+        
+        // Hareket türü değiştiğinde
+        motionTypeSelect.addEventListener('change', function() {
+            const motionType = this.value;
+            
+            // Tüm parametre gruplarını gizle
+            constantAccelerationParams.style.display = 'none';
+            changingAccelerationParams.style.display = 'none';
+            freeFallParams.style.display = 'none';
+            projectileParams.style.display = 'none';
+            
+            // Seçilen hareket türüne göre ilgili parametreleri göster
+            if (motionType === 'constantAcceleration') {
+                constantAccelerationParams.style.display = 'block';
+            } else if (motionType === 'changingAcceleration') {
+                changingAccelerationParams.style.display = 'block';
+            } else if (motionType === 'freeFall') {
+                freeFallParams.style.display = 'block';
+            } else if (motionType === 'projectile') {
+                projectileParams.style.display = 'block';
+            }
+            clearError();
+        });
+        
+        // Yerçekimi seçenekleri
+        gravityRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'custom') {
+                    customGravityContainer.style.display = 'block';
+                } else {
+                    customGravityContainer.style.display = 'none';
+                }
+            });
+        });
+
+        projectileGravity.addEventListener('change', function() {
+            projectileCustomGravityContainer.style.display = this.value === 'custom' ? 'block' : 'none';
+        });
+        
+        // Grafikleri oluştur
+        function createCharts(t, x, v, a, motionType, trajectoryPoints = null) {
+            // Grafikleri temizle
+            if (positionChart) positionChart.destroy();
+            if (velocityChart) velocityChart.destroy();
+            if (accelerationChart) accelerationChart.destroy();
+            if (trajectoryChart) trajectoryChart.destroy();
+            trajectoryGraphContainer.classList.toggle('active', Boolean(trajectoryPoints));
+            
+            // Ortak grafik ayarları
+            const commonOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Zaman (s)',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0,0,0,0.1)'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: '',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0,0,0,0.1)'
+                        }
+                    }
+                }
+            };
+            const isVerticalMotion = motionType === 'freeFall' || motionType === 'projectile';
+            const positionLabel = isVerticalMotion ? 'Yükseklik (m)' : 'Konum (m)';
+            const velocityLabel = isVerticalMotion ? 'Düşey hız (m/s)' : 'Hız (m/s)';
+            
+            // Konum-Zaman Grafiği
+            const positionCtx = document.getElementById('positionChart').getContext('2d');
+            positionChart = new Chart(positionCtx, {
+                type: 'line',
+                data: {
+                    labels: t.map(val => val.toFixed(1)),
+                    datasets: [{
+                        label: positionLabel,
+                        data: x,
+                        borderColor: '#1565c0',
+                        backgroundColor: 'rgba(21, 101, 192, 0.1)',
+                        borderWidth: 3,
+                        fill: motionType === 'freeFall' || motionType === 'projectile' ? false : true,
+                        tension: 0.2
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    scales: {
+                        ...commonOptions.scales,
+                        y: {
+                            ...commonOptions.scales.y,
+                            title: {
+                                ...commonOptions.scales.y.title,
+                                text: positionLabel
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Hız-Zaman Grafiği
+            const velocityCtx = document.getElementById('velocityChart').getContext('2d');
+            velocityChart = new Chart(velocityCtx, {
+                type: 'line',
+                data: {
+                    labels: t.map(val => val.toFixed(1)),
+                    datasets: [{
+                        label: velocityLabel,
+                        data: v,
+                        borderColor: '#d32f2f',
+                        backgroundColor: 'rgba(211, 47, 47, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.2
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    scales: {
+                        ...commonOptions.scales,
+                        y: {
+                            ...commonOptions.scales.y,
+                            title: {
+                                ...commonOptions.scales.y.title,
+                                text: velocityLabel
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // İvme-Zaman Grafiği
+            const accelerationCtx = document.getElementById('accelerationChart').getContext('2d');
+            accelerationChart = new Chart(accelerationCtx, {
+                type: 'line',
+                data: {
+                    labels: t.map(val => val.toFixed(1)),
+                    datasets: [{
+                        label: 'İvme (m/s²)',
+                        data: a,
+                        borderColor: '#388e3c',
+                        backgroundColor: 'rgba(56, 142, 60, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    scales: {
+                        ...commonOptions.scales,
+                        y: {
+                            ...commonOptions.scales.y,
+                            title: {
+                                ...commonOptions.scales.y.title,
+                                text: 'İvme (m/s²)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            if (trajectoryPoints) {
+                const trajectoryCtx = document.getElementById('trajectoryChart').getContext('2d');
+                trajectoryChart = new Chart(trajectoryCtx, {
+                    type: 'scatter',
+                    data: {
+                        datasets: [{
+                            label: 'Atış yörüngesi',
+                            data: trajectoryPoints,
+                            showLine: true,
+                            borderColor: '#c2410c',
+                            backgroundColor: '#c2410c',
+                            borderWidth: 3,
+                            pointRadius: 0,
+                            tension: 0.2
+                        }]
+                    },
+                    options: {
+                        ...commonOptions,
+                        parsing: false,
+                        scales: {
+                            x: { ...commonOptions.scales.x, title: { display: true, text: 'Yatay konum (m)' } },
+                            y: { ...commonOptions.scales.y, title: { display: true, text: 'Düşey konum (m)' } }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Grafikleri oluştur butonu
+        generateBtn.addEventListener('click', function() {
+            const motionType = motionTypeSelect.value;
+            
+            if (motionType === 'constantAcceleration') {
+                generateConstantAccelerationGraphs();
+            } else if (motionType === 'changingAcceleration') {
+                generateChangingAccelerationGraphs();
+            } else if (motionType === 'freeFall') {
+                generateFreeFallGraphs();
+            } else if (motionType === 'projectile') {
+                generateProjectileGraphs();
+            }
+        });
+        
+        function readNumber(id, label) {
+            const value = document.getElementById(id).value.trim();
+            const number = Number(value);
+            if (value === '' || !Number.isFinite(number)) {
+                throw new Error(`${label} için geçerli bir sayı girin.`);
+            }
+            return number;
+        }
+
+        function clearError() {
+            errorMessage.textContent = '';
+            errorMessage.classList.remove('active');
+        }
+
+        function showError(error) {
+            errorMessage.textContent = error.message;
+            errorMessage.classList.add('active');
+        }
+
+        function createTimeSamples(duration) {
+            if (duration <= 0) throw new Error('Zaman süresi sıfırdan büyük olmalıdır.');
+            return Array.from({ length: 201 }, (_, index) => duration * index / 200);
+        }
+
+        function updateResults({ position, velocity, maxHeight = 'N/A', displacement, impactTime = 'N/A' }) {
+            document.getElementById('finalPosition').textContent = position;
+            document.getElementById('finalVelocity').textContent = velocity;
+            document.getElementById('maxHeight').textContent = maxHeight;
+            document.getElementById('totalDisplacement').textContent = displacement;
+            document.getElementById('impactTime').textContent = impactTime;
+        }
+
+        function runCalculation(calculation) {
+            clearError();
+            try {
+                calculation();
+            } catch (error) {
+                showError(error);
+            }
+        }
+
+        // Sabit ivmeli hareket grafikleri
+        function generateConstantAccelerationGraphs() {
+            runCalculation(() => {
+                const x0 = readNumber('initialPosition', 'Başlangıç konumu');
+                const v0 = readNumber('initialVelocity', 'Başlangıç hızı');
+                const accelerationValue = readNumber('acceleration', 'İvme');
+                const time = createTimeSamples(readNumber('timeDuration', 'Zaman süresi'));
+                const position = time.map(value => x0 + v0 * value + 0.5 * accelerationValue * value ** 2);
+                const velocity = time.map(value => v0 + accelerationValue * value);
+                const acceleration = time.map(() => accelerationValue);
+
+                createCharts(time, position, velocity, acceleration, 'constantAcceleration');
+                updateResults({
+                    position: `${position.at(-1).toFixed(2)} m`,
+                    velocity: `${velocity.at(-1).toFixed(2)} m/s`,
+                    displacement: `${(position.at(-1) - x0).toFixed(2)} m`
+                });
+            });
+        }
+
+        // İvmenin sabit bir değişim hızıyla değiştiği hareket
+        function generateChangingAccelerationGraphs() {
+            runCalculation(() => {
+                const x0 = readNumber('changingInitialPosition', 'Başlangıç konumu');
+                const v0 = readNumber('changingInitialVelocity', 'Başlangıç hızı');
+                const a0 = readNumber('initialAcceleration', 'Başlangıç ivmesi');
+                const jerk = readNumber('jerk', 'İvme değişimi');
+                const time = createTimeSamples(readNumber('changingTimeDuration', 'Zaman süresi'));
+                const position = time.map(value => x0 + v0 * value + 0.5 * a0 * value ** 2 + jerk * value ** 3 / 6);
+                const velocity = time.map(value => v0 + a0 * value + 0.5 * jerk * value ** 2);
+                const acceleration = time.map(value => a0 + jerk * value);
+
+                createCharts(time, position, velocity, acceleration, 'changingAcceleration');
+                updateResults({
+                    position: `${position.at(-1).toFixed(2)} m`,
+                    velocity: `${velocity.at(-1).toFixed(2)} m/s`,
+                    displacement: `${(position.at(-1) - x0).toFixed(2)} m`
+                });
+            });
+        }
+        
+        // Serbest düşme grafikleri
+        function generateFreeFallGraphs() {
+            runCalculation(() => {
+                const selectedGravity = document.querySelector('input[name="gravity"]:checked').value;
+                const g = selectedGravity === 'custom' ? readNumber('customGravity', 'Yerçekimi ivmesi') : Number(selectedGravity);
+                const h0 = readNumber('initialHeight', 'Başlangıç yüksekliği');
+                const v0 = readNumber('initialVelocityFF', 'Başlangıç hızı');
+                if (g <= 0) throw new Error('Yerçekimi ivmesi sıfırdan büyük olmalıdır.');
+                if (h0 < 0) throw new Error('Başlangıç yüksekliği negatif olamaz.');
+
+                const impactTime = (v0 + Math.sqrt(v0 ** 2 + 2 * g * h0)) / g;
+                if (!Number.isFinite(impactTime) || impactTime <= 0) {
+                    throw new Error('Yere çarpma süresi hesaplanamadı. Başlangıç değerlerini kontrol edin.');
+                }
+                const time = createTimeSamples(impactTime);
+                const height = time.map(value => Math.max(0, h0 + v0 * value - 0.5 * g * value ** 2));
+                const velocity = time.map(value => v0 - g * value);
+                const acceleration = time.map(() => -g);
+                const maxHeight = h0 + Math.max(v0, 0) ** 2 / (2 * g);
+
+                createCharts(time, height, velocity, acceleration, 'freeFall');
+                updateResults({
+                    position: '0 m',
+                    velocity: `${velocity.at(-1).toFixed(2)} m/s`,
+                    maxHeight: `${maxHeight.toFixed(2)} m`,
+                    displacement: `${(-h0).toFixed(2)} m`,
+                    impactTime: `${impactTime.toFixed(2)} s`
+                });
+            });
+        }
+
+        function generateProjectileGraphs() {
+            runCalculation(() => {
+                const h0 = readNumber('projectileHeight', 'Başlangıç yüksekliği');
+                const speed = readNumber('launchSpeed', 'İlk hız');
+                const angle = readNumber('launchAngle', 'Atış açısı');
+                const selectedGravity = projectileGravity.value;
+                const g = selectedGravity === 'custom' ? readNumber('projectileCustomGravity', 'Yerçekimi ivmesi') : Number(selectedGravity);
+                if (h0 < 0) throw new Error('Başlangıç yüksekliği negatif olamaz.');
+                if (speed < 0) throw new Error('İlk hız negatif olamaz.');
+                if (angle < 0 || angle > 180) throw new Error('Atış açısı 0 ile 180 derece arasında olmalıdır.');
+                if (g <= 0) throw new Error('Yerçekimi ivmesi sıfırdan büyük olmalıdır.');
+
+                const radians = angle * Math.PI / 180;
+                const horizontalVelocity = speed * Math.cos(radians);
+                const initialVerticalVelocity = speed * Math.sin(radians);
+                const impactTime = (initialVerticalVelocity + Math.sqrt(initialVerticalVelocity ** 2 + 2 * g * h0)) / g;
+                if (!Number.isFinite(impactTime) || impactTime <= 0) {
+                    throw new Error('Atış yere ulaşmıyor. Başlangıç değerlerini kontrol edin.');
+                }
+
+                const time = createTimeSamples(impactTime);
+                const horizontalPosition = time.map(value => horizontalVelocity * value);
+                const height = time.map(value => Math.max(0, h0 + initialVerticalVelocity * value - 0.5 * g * value ** 2));
+                const verticalVelocity = time.map(value => initialVerticalVelocity - g * value);
+                const acceleration = time.map(() => -g);
+                const trajectory = time.map((value, index) => ({ x: horizontalPosition[index], y: height[index] }));
+                const maxHeight = h0 + Math.max(initialVerticalVelocity, 0) ** 2 / (2 * g);
+                const finalSpeed = Math.hypot(horizontalVelocity, verticalVelocity.at(-1));
+                const displacement = Math.hypot(horizontalPosition.at(-1), -h0);
+
+                createCharts(time, height, verticalVelocity, acceleration, 'projectile', trajectory);
+                updateResults({
+                    position: `${horizontalPosition.at(-1).toFixed(2)} m yatay, 0 m düşey`,
+                    velocity: `${finalSpeed.toFixed(2)} m/s`,
+                    maxHeight: `${maxHeight.toFixed(2)} m`,
+                    displacement: `${displacement.toFixed(2)} m`,
+                    impactTime: `${impactTime.toFixed(2)} s`
+                });
+            });
+        }
+        
+        // Sıfırla butonu
+        resetBtn.addEventListener('click', function() {
+            document.getElementById('motionType').value = 'constantAcceleration';
+            document.getElementById('initialPosition').value = 0;
+            document.getElementById('initialVelocity').value = 0;
+            document.getElementById('acceleration').value = 2;
+            document.getElementById('timeDuration').value = 10;
+            document.getElementById('changingInitialPosition').value = 0;
+            document.getElementById('changingInitialVelocity').value = 0;
+            document.getElementById('initialAcceleration').value = 1;
+            document.getElementById('jerk').value = 0.2;
+            document.getElementById('changingTimeDuration').value = 10;
+            document.getElementById('initialHeight').value = 100;
+            document.getElementById('initialVelocityFF').value = 0;
+            document.getElementById('projectileHeight').value = 0;
+            document.getElementById('launchSpeed').value = 20;
+            document.getElementById('launchAngle').value = 45;
+            document.getElementById('projectileGravity').value = '9.8';
+            document.getElementById('projectileCustomGravity').value = 9.8;
+            document.getElementById('gravityEarth').checked = true;
+            customGravityContainer.style.display = 'none';
+            projectileCustomGravityContainer.style.display = 'none';
+            motionTypeSelect.dispatchEvent(new Event('change'));
+            clearError();
+            
+            // Grafikleri temizle
+            if (positionChart) positionChart.destroy();
+            if (velocityChart) velocityChart.destroy();
+            if (accelerationChart) accelerationChart.destroy();
+            if (trajectoryChart) trajectoryChart.destroy();
+            trajectoryGraphContainer.classList.remove('active');
+            
+            updateResults({ position: '0 m', velocity: '0 m/s', maxHeight: '0 m', displacement: '0 m', impactTime: '0 s' });
+            generateConstantAccelerationGraphs();
+        });
+        
+        // Sayfa yüklendiğinde varsayılan grafikleri oluştur
+        window.addEventListener('DOMContentLoaded', function() {
+            generateConstantAccelerationGraphs();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101426">
+    <meta name="description" content="35 in 1 ile oyunlar, hesaplama araçları ve üretkenlik çözümleri tek bir yerde.">
+    <title>35 in 1 | Hepsi tek yerde</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #101426;
+            --surface: rgba(255, 255, 255, 0.07);
+            --text: #f7f7ff;
+            --muted: #b7bdd3;
+            --accent: #a78bfa;
+            --accent-light: #67e8f9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(ellipse at 15% 10%, rgba(103, 232, 249, 0.14), transparent 35%),
+                radial-gradient(ellipse at 85% 20%, rgba(167, 139, 250, 0.19), transparent 38%),
+                var(--background);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .page {
+            width: min(1080px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 26px 0;
+        }
+
+        .brand {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .brand span {
+            color: var(--accent-light);
+        }
+
+        nav a {
+            margin-left: 24px;
+            color: var(--muted);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: var(--text);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 48px;
+            min-height: 570px;
+            padding: 45px 0 70px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 8px 13px;
+            border: 1px solid rgba(103, 232, 249, 0.28);
+            border-radius: 999px;
+            color: var(--accent-light);
+            background: rgba(103, 232, 249, 0.07);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        h1 {
+            max-width: 680px;
+            margin: 20px 0;
+            font-size: clamp(3.2rem, 8vw, 6.3rem);
+            line-height: 0.98;
+            letter-spacing: -0.07em;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        .intro {
+            max-width: 570px;
+            color: var(--muted);
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 21px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            color: var(--text);
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 160ms ease, background 160ms ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            border-color: transparent;
+            color: #151329;
+            background: linear-gradient(100deg, var(--accent-light), var(--accent));
+        }
+
+        .button-secondary {
+            background: var(--surface);
+        }
+
+        .app-card {
+            position: relative;
+            display: grid;
+            min-height: 310px;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 32px;
+            background: linear-gradient(145deg, rgba(167, 139, 250, 0.2), rgba(103, 232, 249, 0.08));
+            box-shadow: 0 28px 90px rgba(0, 0, 0, 0.25);
+        }
+
+        .app-card::before,
+        .app-card::after {
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 36px;
+            content: "";
+            transform: rotate(35deg);
+        }
+
+        .app-card::before {
+            top: -80px;
+            right: -30px;
+        }
+
+        .app-card::after {
+            bottom: -105px;
+            left: -30px;
+        }
+
+        .number {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(6rem, 15vw, 10rem);
+            font-weight: 900;
+            letter-spacing: -0.1em;
+            line-height: 1;
+            text-shadow: 0 15px 45px rgba(167, 139, 250, 0.35);
+        }
+
+        .number small {
+            display: block;
+            margin-top: 14px;
+            color: var(--accent-light);
+            font-size: 1rem;
+            letter-spacing: 0.28em;
+            text-align: center;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 5vw, 3rem);
+            letter-spacing: -0.04em;
+        }
+
+        .section-heading p,
+        .feature p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .feature {
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            background: var(--surface);
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+        }
+
+        .feature h3 {
+            margin: 16px 0 8px;
+        }
+
+        .feature p {
+            margin: 0;
+        }
+
+        .toolbox {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .tool-group {
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            background: var(--surface);
+        }
+
+        .tool-group h3 {
+            margin: 0 0 16px;
+        }
+
+        .tool-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .tool-tag {
+            padding: 8px 11px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.04);
+            font-size: 0.9rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            counter-reset: step;
+        }
+
+        .step {
+            padding: 24px;
+            border-radius: 20px;
+            background: var(--surface);
+            counter-increment: step;
+        }
+
+        .step::before {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            margin-bottom: 18px;
+            place-items: center;
+            border-radius: 12px;
+            color: #151329;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent));
+            content: counter(step, decimal-leading-zero);
+            font-weight: 800;
+        }
+
+        .step h3 {
+            margin: 0 0 9px;
+        }
+
+        .step p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .faq {
+            display: grid;
+            gap: 10px;
+        }
+
+        .faq details {
+            padding: 18px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            background: var(--surface);
+        }
+
+        .faq summary {
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .faq details p {
+            margin: 12px 0 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .closing {
+            margin: 35px 0 70px;
+            padding: 38px;
+            border: 1px solid rgba(167, 139, 250, 0.24);
+            border-radius: 24px;
+            background: linear-gradient(110deg, rgba(167, 139, 250, 0.13), rgba(103, 232, 249, 0.07));
+            text-align: center;
+        }
+
+        .closing p {
+            margin: 0 auto 22px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        footer {
+            padding: 0 0 28px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            header {
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            nav a {
+                margin-left: 12px;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                min-height: auto;
+                padding-top: 55px;
+            }
+
+            .app-card {
+                min-height: 230px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .toolbox,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .page {
+                width: min(100% - 28px, 1080px);
+            }
+
+            header {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 0 16px 0 0;
+            }
+
+            .closing {
+                padding: 28px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header>
+            <div class="brand">35 <span>IN 1</span></div>
+            <nav aria-label="Ana menü">
+                <a href="#ozellikler">Özellikler</a>
+                <a href="#araclar">Araçlar</a>
+                <a href="#nasil-calisir">Nasıl kullanılır?</a>
+                <a href="#basla">Uygulamayı aç</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="ana-baslik">
+                <div>
+                    <span class="eyebrow">35'ten fazla araç ve oyun</span>
+                    <h1 id="ana-baslik">Daha fazlası.<br><span>Tek bir yerde.</span></h1>
+                    <p class="intro">
+                        35 in 1; eğlenceli oyunları, pratik hesaplama araçlarını ve günlük
+                        yardımcıları tek bir kolay kullanımlı web uygulamasında buluşturur.
+                        İhtiyacını seç, hemen kullanmaya başla.
+                    </p>
+                    <div class="actions">
+                        <a class="button button-primary" href="../../Benim%20projelerim/35-in-one--main/35%20in%201.html">Uygulamayı keşfet →</a>
+                        <a class="button button-secondary" href="#ozellikler">Neler var?</a>
+                    </div>
+                </div>
+                <div class="app-card" aria-label="35 in 1 uygulama görseli">
+                    <div class="number">35<small>IN ONE</small></div>
+                </div>
+            </section>
+
+            <section id="ozellikler" aria-labelledby="ozellik-baslik">
+                <div class="section-heading">
+                    <h2 id="ozellik-baslik">Tek uygulama, birçok seçenek</h2>
+                    <p>Farklı ihtiyaçlar için ayrı ayrı uygulamalar aramak yerine, aradığını 35 in 1 içinden seç.</p>
+                </div>
+                <div class="features">
+                    <article class="feature">
+                        <div class="feature-icon" aria-hidden="true">🎮</div>
+                        <h3>Oyunlar</h3>
+                        <p>Sayı tahmin et, taş-kağıt-makas, hafıza oyunu ve daha fazlasıyla kısa bir mola ver.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="feature-icon" aria-hidden="true">🧰</div>
+                        <h3>Günlük araçlar</h3>
+                        <p>Hesap makinesi, kronometre, renk seçici, QR kod üreteci ve şifre oluşturucu gibi araçları kullan.</p>
+                    </article>
+                    <article class="feature">
+                        <div class="feature-icon" aria-hidden="true">✨</div>
+                        <h3>Kolay ve erişilebilir</h3>
+                        <p>Türkçe arayüzüyle kolayca gez; bilgisayar, tablet veya telefonundan eriş.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="araclar" aria-labelledby="araclar-baslik">
+                <div class="section-heading">
+                    <h2 id="araclar-baslik">Keşfedecek çok şey var</h2>
+                    <p>Oyunlardan üretkenlik araçlarına kadar farklı seçenekler aynı menüde. İlgini çeken aracı seçip hemen deneyebilirsin.</p>
+                </div>
+                <div class="toolbox">
+                    <article class="tool-group">
+                        <h3>🎲 Oyun ve eğlence</h3>
+                        <div class="tool-list">
+                            <span class="tool-tag">Bilgi Yarışması</span>
+                            <span class="tool-tag">Kart Oyunu</span>
+                            <span class="tool-tag">Zar Atma</span>
+                            <span class="tool-tag">Sayı Tahmin</span>
+                            <span class="tool-tag">Taş Kağıt Makas</span>
+                            <span class="tool-tag">Tarot Kartı</span>
+                            <span class="tool-tag">Şaka Oluştur</span>
+                        </div>
+                    </article>
+                    <article class="tool-group">
+                        <h3>🧮 Hesaplama ve zaman</h3>
+                        <div class="tool-list">
+                            <span class="tool-tag">Matematik ve Hesap</span>
+                            <span class="tool-tag">Üçgen Kontrolü</span>
+                            <span class="tool-tag">Yaş Hesaplama</span>
+                            <span class="tool-tag">Saat ve Tarih</span>
+                            <span class="tool-tag">Zaman Dilimi</span>
+                            <span class="tool-tag">Stopwatch</span>
+                            <span class="tool-tag">Pomodoro</span>
+                        </div>
+                    </article>
+                    <article class="tool-group">
+                        <h3>✍️ Metin ve öğrenme</h3>
+                        <div class="tool-list">
+                            <span class="tool-tag">Öğrenme Planı</span>
+                            <span class="tool-tag">Yazı Alıştırması</span>
+                            <span class="tool-tag">Kelime Sayısı</span>
+                            <span class="tool-tag">Metin Lab</span>
+                            <span class="tool-tag">Rastgele Alıntılar</span>
+                            <span class="tool-tag">Not Bulma</span>
+                        </div>
+                    </article>
+                    <article class="tool-group">
+                        <h3>🎨 Üretkenlik ve yardımcılar</h3>
+                        <div class="tool-list">
+                            <span class="tool-tag">Şifre Oluşturucu</span>
+                            <span class="tool-tag">QR Kod</span>
+                            <span class="tool-tag">Rastgele Renk</span>
+                            <span class="tool-tag">Para Birimi</span>
+                            <span class="tool-tag">Karar Verici</span>
+                            <span class="tool-tag">AI Yardımcı</span>
+                            <span class="tool-tag">İstatistikler</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="nasil-calisir" aria-labelledby="nasil-baslik">
+                <div class="section-heading">
+                    <h2 id="nasil-baslik">Başlamak çok kolay</h2>
+                    <p>Menüde gezin, aracını seç ve kullanmaya başla. Hepsi birkaç adımda.</p>
+                </div>
+                <div class="steps">
+                    <article class="step">
+                        <h3>Uygulamayı aç</h3>
+                        <p>35 in 1 ana sayfasına git ve araçların bulunduğu menüyü görüntüle.</p>
+                    </article>
+                    <article class="step">
+                        <h3>İhtiyacını seç</h3>
+                        <p>Arama alanını kullan veya oyun, hesaplama ve yardımcı araçlar arasından seçim yap.</p>
+                    </article>
+                    <article class="step">
+                        <h3>Keşfetmeye başla</h3>
+                        <p>Seçtiğin aracın yönergelerini takip et; başka bir şey denemek istersen menüye dön.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section aria-labelledby="sss-baslik">
+                <div class="section-heading">
+                    <h2 id="sss-baslik">Sık sorulan sorular</h2>
+                    <p>35 in 1 hakkında merak edilenler.</p>
+                </div>
+                <div class="faq">
+                    <details>
+                        <summary>35 in 1'de neler bulabilirim?</summary>
+                        <p>Oyunlar, matematik ve zaman araçları, metin yardımcıları, üretkenlik seçenekleri ve daha fazlasını uygulamanın ana menüsünde bulabilirsin.</p>
+                    </details>
+                    <details>
+                        <summary>Telefonumda kullanabilir miyim?</summary>
+                        <p>Evet. Uygulama farklı ekran boyutlarında kullanılabilecek şekilde tasarlanmıştır. Uygun tarayıcılarda ana ekrana uygulama olarak ekleme seçeneği de bulunabilir.</p>
+                    </details>
+                    <details>
+                        <summary>Bir aracı nasıl bulurum?</summary>
+                        <p>Uygulamayı açtıktan sonra menüdeki arama alanına araç adını yazabilir veya listeden ilgili aracı seçebilirsin.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="closing" id="basla" aria-labelledby="basla-baslik">
+                <h2 id="basla-baslik">Merak ettiğin aracı şimdi dene</h2>
+                <p>35 in 1'i aç, menüden ilgini çeken oyunu veya aracı seç ve keşfetmeye başla.</p>
+                <a class="button button-primary" href="../../Benim%20projelerim/35-in-one--main/35%20in%201.html">35 in 1'i aç →</a>
+            </section>
+        </main>
+
+        <footer>© 35 in 1 · Oyunlar ve kullanışlı araçlar, bir arada.</footer>
+    </div>
+</body>
+</html>

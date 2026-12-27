@@ -186,6 +186,50 @@
             line-height: 1.6;
         }
 
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .hero-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 11px 16px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.25;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .hero-action-btn.primary {
+            background: var(--brand);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(15, 118, 110, 0.18);
+        }
+
+        .hero-action-btn.secondary {
+            background: #fff;
+            color: var(--brand-dark);
+            border-color: #b9d7d1;
+        }
+
+        .hero-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(15, 78, 74, 0.16);
+        }
+
+        .hero-action-btn:focus-visible {
+            outline: 3px solid rgba(15, 118, 110, 0.25);
+            outline-offset: 3px;
+        }
+
         .hero-stats {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1420,7 +1464,7 @@
         <div class="header">
             <h1>🎮 ÇOKLU AMAÇLI UYGULAMA</h1>
             <p>Oyunlar, Hesaplamalar, Araçlar - Hepsi Bir Yerde!</p>
-            <a class="switch-app-btn" href="../yapyzeka.html">🤖 Diğer uygulamamızı görmek ister misiniz?</a>
+            <a class="switch-app-btn" href="">🤖 Diğer uygulamamızı görmek ister misiniz?</a>
         </div>
 
         <!-- Main Menu -->
@@ -1429,10 +1473,10 @@
                 <div class="hero-card">
                     <h2>Kontrol Paneli</h2>
                     <p>Tek ekrandan araçlarını aç, son aktivitelerini gör ve en sık kullandığın kategorilere hızlı geç.</p>
-                    <a id="aboutAppLink" href="uyg%20a%20etiketi.html?lang=tr">Uygulama Hakkında Daha Fazla Ve Detaylı Bilgi</a>
-                    <br>
-                    <a href="../yapyzeka.html">Eğer "diğer uygulamamızı görmek istiyor musunuz " çalışmıyorsa tıklayınız</a>
-                    <div id="homeStats" class="hero-stats"></div>
+                    <div class="hero-actions">
+                        <a id="aboutAppLink" class="hero-action-btn primary" href="uyg%20a%20etiketi.html?lang=tr">ℹ️ Uygulama Hakkında Daha Fazla Bilgi</a>
+                        <a id="introAppLink" class="hero-action-btn secondary" href="tanitm.html?lang=tr">🎬 Tanıtım (Yeni)</a>
+                    </div>
                 </div>
                 <div class="hero-sidecard">
                     <h3>Bugün Ne Yapmak İstersin?</h3>
@@ -1477,24 +1521,25 @@
                 <button class="menu-btn" onclick="showContent('sifreOlusturucu')">5️⃣ 🔒 Şifre Oluştur</button>
                 <button class="menu-btn" onclick="showContent('yaziAlistiramasi')">6️⃣ 🔤 Yazı Alıştırması</button>
                 <button class="menu-btn" onclick="showContent('mathMenu')">7️⃣ 🧮➕ Matematik ve Hesap</button>
-                <button class="menu-btn" onclick="showContent('sakaOlustur')">9️⃣ 🎉Şaka Oluştur</button>
-                <button class="menu-btn" onclick="showContent('rasgeleAlintilar')">🔟 🎲Rastgele Alıntı</button>
-                <button class="menu-btn" onclick="showContent('kelimeSayisi')">1️⃣1️⃣🔤 Kelime Sayısı</button>
-                <button class="menu-btn" onclick="showContent('saatTarih')">1️⃣2️⃣ 🕒 Saat/Tarih</button>
-                <button class="menu-btn" onclick="showContent('yasHesapla')">1️⃣3️⃣ 👤 Yaş Hesapla</button>
-                <button class="menu-btn" onclick="showContent('paraBirim')">1️⃣4️⃣💱 Para Birim</button>
-                <button class="menu-btn" onclick="showContent('factorial')">1️⃣5️⃣🔢 Factorial</button>
-                <button class="menu-btn" onclick="showContent('renk')">1️⃣6️⃣🎨 Rastgele Renk</button>
-                <button class="menu-btn" onclick="showContent('zamanDilimi')">1️⃣7️⃣🌍 Zaman Dilimi</button>
-                <button class="menu-btn" onclick="showContent('qrKod')">1️⃣8️⃣📱 QR Kod</button>
-                <button class="menu-btn" onclick="showContent('stopwatch')">1️⃣9️⃣⏱️ Stopwatch</button>
-                <button class="menu-btn" onclick="showContent('tarot')">2️⃣0️⃣🃏 Tarot Kartı</button>
-                <button class="menu-btn" onclick="showContent('ayarlar')">2️⃣1️⃣⚙️ Ayarlar</button>
-                <button class="menu-btn" onclick="showContent('aiYardimci')">2️⃣2️⃣🤖 AI Yardımcı</button>
-                <button class="menu-btn" onclick="showContent('pomodoro')">2️⃣3️⃣🍅 Pomodoro</button>
-                <button class="menu-btn" onclick="showContent('textLab')">2️⃣4️⃣✍️ Metin Lab</button>
-                <button class="menu-btn" onclick="showContent('kararVerici')">2️⃣5️⃣🎲 Karar Verici</button>
-                <button class="menu-btn" onclick="showContent('hesapYonetimi')">2️⃣6️⃣👤 Hesap Yönetimi</button>
+                <button class="menu-btn" onclick="showContent('sakaOlustur')">8️⃣ 🎉Şaka Oluştur</button>
+                <button class="menu-btn" onclick="showContent('rasgeleAlintilar')">9️⃣ 🎲Rastgele Alıntı</button>
+                <button class="menu-btn" onclick="showContent('kelimeSayisi')">1️⃣0️⃣🔤 Kelime Sayısı</button>
+                <button class="menu-btn" onclick="showContent('saatTarih')">1️⃣1️⃣🕒 Saat/Tarih</button>
+                <button class="menu-btn" onclick="showContent('yasHesapla')">1️⃣2️⃣ 👤 Yaş Hesapla</button>
+                <button class="menu-btn" onclick="showContent('paraBirim')">1️⃣3️⃣💱 Para Birim</button>
+                <button class="menu-btn" onclick="showContent('factorial')">1️⃣4️⃣🔢 Factorial</button>
+                <button class="menu-btn" onclick="showContent('renk')">1️⃣5️⃣🎨 Rastgele Renk</button>
+                <button class="menu-btn" onclick="showContent('zamanDilimi')">1️⃣6️⃣🌍 Zaman Dilimi</button>
+                <button class="menu-btn" onclick="showContent('qrKod')">1️⃣7️⃣📱 QR Kod</button>
+                <button class="menu-btn" onclick="showContent('stopwatch')">1️⃣8️⃣⏱️ Stopwatch</button>
+                <button class="menu-btn" onclick="showContent('tarot')">1️⃣9️⃣🃏 Tarot Kartı</button>
+                <button class="menu-btn" onclick="showContent('ayarlar')">2️⃣0️⃣⚙️ Ayarlar</button>
+                <button class="menu-btn" onclick="showContent('aiYardimci')">2️⃣1️⃣🤖 AI Yardımcı</button>
+                <button class="menu-btn" onclick="showContent('pomodoro')">2️⃣2️⃣🍅 Pomodoro</button>
+                <button class="menu-btn" onclick="showContent('textLab')">2️⃣3️⃣✍️ Metin Lab</button>
+                <button class="menu-btn" onclick="showContent('kararVerici')">2️⃣4️⃣🎲 Karar Verici</button>
+                <button class="menu-btn" onclick="showContent('hesapYonetimi')">2️⃣5️⃣👤 Hesap Yönetimi</button>
+                <button class="menu-btn" onclick="showContent('grafik oluşturucu')">2️⃣6️⃣📊 İstatistikler</button>
             </div>
             <div class="content-header" style="margin-top: 10px;">
                 <h2>🆕15 yeni özellik(yeni olmalari nedeniyle bazi sorunlar olabilir)</h2>
@@ -2226,7 +2271,7 @@
             <div class="settings-panel">
                 <div class="form-group">
                     <label id="languageLabel">Dil:</label>
-                    <select id="languageSelect">
+                    <select id="languageSelect" onchange="previewLanguage()">
                         <option value="tr">Turkce</option>
                         <option value="en">English</option>
                     </select>
@@ -3367,7 +3412,12 @@
             const aboutAppLink = document.getElementById('aboutAppLink');
             if (aboutAppLink) {
                 aboutAppLink.href = `uyg%20a%20etiketi.html?lang=${isEnglish ? 'en' : 'tr'}`;
-                aboutAppLink.innerText = tl('home.aboutLink');
+                aboutAppLink.innerText = `ℹ️ ${tl('home.aboutLink')}`;
+            }
+            const introAppLink = document.getElementById('introAppLink');
+            if (introAppLink) {
+                introAppLink.href = `tanitm.html?lang=${isEnglish ? 'en' : 'tr'}`;
+                introAppLink.innerText = isEnglish ? '🎬 Presentation (New)' : '🎬 Tanıtım (Yeni)';
             }
             const otherAppLink = document.querySelector('#mainMenu a[href=""]');
             if (otherAppLink) {
@@ -3383,8 +3433,18 @@
             tl('chips').forEach((text, index) => { if (chips[index]) chips[index].innerText = text; });
             Object.entries(tl('menu')).forEach(([key, value]) => updateMenuButtonLabel(key, value));
             document.getElementById('languageLabel').innerText = tl('settings.language');
+            document.querySelector('#ayarlar .content-header h2').innerText = tl('sections.settingsTitle');
             document.querySelector('#ayarlar .form-group:nth-child(2) label').innerText = tl('settings.theme');
             document.querySelector('#ayarlar .form-group:nth-child(3) label').innerText = tl('settings.fontSize');
+            const languageOptions = document.querySelectorAll('#languageSelect option');
+            if (languageOptions[0]) languageOptions[0].textContent = isEnglish ? 'Turkish' : 'Türkçe';
+            if (languageOptions[1]) languageOptions[1].textContent = 'English';
+            const themeOptions = document.querySelectorAll('#themeSelect option');
+            const themeLabels = isEnglish ? ['Default', 'Ocean', 'Sunset'] : ['Varsayılan', 'Okyanus', 'Gün Batımı'];
+            themeOptions.forEach((option, index) => { if (themeLabels[index]) option.textContent = themeLabels[index]; });
+            const fontSizeOptions = document.querySelectorAll('#fontSizeSelect option');
+            const fontSizeLabels = isEnglish ? ['Normal', 'Large'] : ['Normal', 'Büyük'];
+            fontSizeOptions.forEach((option, index) => { if (fontSizeLabels[index]) option.textContent = fontSizeLabels[index]; });
             document.querySelector('label[for="reduceMotionToggle"]').innerText = tl('settings.reduceMotion');
             document.querySelector('label[for="clockSecondsToggle"]').innerText = tl('settings.showSeconds');
             document.querySelector('label[for="soundNotifyToggle"]').innerText = tl('settings.sound');
@@ -3454,9 +3514,17 @@
             gameMenuButtons.forEach((btn, index) => { if (gameMenuLabels[index]) btn.innerText = gameMenuLabels[index]; });
             document.querySelector('#bilgiYarismasi .content-header h2').innerText = tl('sections.quizTitle');
             document.querySelector('#bilgiYarismasi label').innerText = tl('sections.quizCategoryLabel');
+            const quizCategoryOptions = document.querySelectorAll('#quizCategory option');
+            const quizCategoryLabels = isEnglish ? ['Select a category', 'World Capitals', 'Games'] : ['Seçiniz', 'Dünya Başkentleri', 'Oyunlar'];
+            quizCategoryOptions.forEach((option, index) => { if (quizCategoryLabels[index]) option.textContent = quizCategoryLabels[index]; });
             document.querySelector('#quizContent p').innerText = tl('sections.quizPlaceholder');
             document.querySelector('#kartOyunu .content-header h2').innerText = tl('sections.cardGameTitle');
             document.querySelector('#kartOyunu label').innerText = tl('sections.cardGameLabel');
+            const cardOptions = document.querySelectorAll('#cardSelect option');
+            const cardLabels = isEnglish
+                ? ['Choose a card', '🐉 Dragon (Health: 9, Power: 9)', '🧝 Elf (Health: 3, Power: 2)', '👹 Goblin (Health: 4, Power: 3)']
+                : ['Seçiniz', '🐉 Ejderha (Sağlık: 9, Güç: 9)', '🧝 Elf (Sağlık: 3, Güç: 2)', '👹 Goblin (Sağlık: 4, Güç: 3)'];
+            cardOptions.forEach((option, index) => { if (cardLabels[index]) option.textContent = cardLabels[index]; });
             document.querySelector('#minecraftSimulator .content-header h2').innerText = tl('sections.minecraftTitle');
             document.querySelector('#minecraftSimulator p').innerText = tl('sections.minecraftText');
             document.querySelector('#zarOyunu .content-header h2').innerText = tl('sections.diceTitle');
@@ -3516,6 +3584,11 @@
             document.getElementById('textLabInputLabel').innerText = tl('textLab.input');
             document.getElementById('textLabActionLabel').innerText = tl('textLab.action');
             document.getElementById('textLabRunBtn').innerText = tl('textLab.run');
+            const textLabOptions = document.querySelectorAll('#textLabAction option');
+            const textLabLabels = isEnglish
+                ? ['UPPERCASE', 'lowercase', 'Title Case', 'Reverse Text', 'Check Palindrome']
+                : ['BÜYÜK HARF', 'küçük harf', 'Başlık Biçimi', 'Tersten Yaz', 'Palindrom Kontrolü'];
+            textLabOptions.forEach((option, index) => { if (textLabLabels[index]) option.textContent = textLabLabels[index]; });
             document.querySelector('#kararVerici .content-header h2').innerText = tl('decision.title');
             document.getElementById('decisionInputLabel').innerText = tl('decision.input');
             document.getElementById('decisionPickBtn').innerText = tl('decision.pick');
@@ -3530,6 +3603,9 @@
                 'varsayilanAyarlariYukle()': tl('common.reset'),
                 'toggleStopwatch()': tl('common.start'),
                 'resetStopwatch()': tl('common.reset'),
+                "playRPS('tas')": isEnglish ? '🪨 Rock' : '🪨 Taş',
+                "playRPS('kagit')": isEnglish ? '📄 Paper' : '📄 Kağıt',
+                "playRPS('makas')": isEnglish ? '✂️ Scissors' : '✂️ Makas',
                 'cekTarotKarti()': tl('common.drawCard'),
                 'hesaplaOrtalama()': tl('common.calculate'),
                 'olusturOgrenmePlani()': tl('common.createPlan'),
@@ -5876,6 +5952,11 @@
             setScopedStorageItem('cokluAmacliUygulamaAyarlar', JSON.stringify(appSettings));
             applySettings();
             showResult('ayarResult', tl('settingsSaved'), true);
+        }
+
+        function previewLanguage() {
+            appSettings.language = document.getElementById('languageSelect').value === 'en' ? 'en' : 'tr';
+            applyLanguage();
         }
 
         function varsayilanAyarlariYukle() {
